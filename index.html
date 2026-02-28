@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Area Paket Akrab XL AXIS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            background-attachment: fixed;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Nunito', sans-serif;
+        }
+
+        /* Glassmorphism Header */
+        .header-glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            padding: 20px 0;
+            z-index: 1030;
+        }
+
+        .header-title {
+            background: linear-gradient(to right, #00c6ff, #0072ff, #9d50bb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Glossy Search Input */
+        .search-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-radius: 30px;
+            padding: 12px 25px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #00c6ff;
+            box-shadow: 0 0 15px rgba(0, 198, 255, 0.4);
+            color: #fff;
+            outline: none;
+        }
+
+        /* Glossy Table Container */
+        .table-wrapper {
+            background: rgba(20, 20, 35, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+        }
+
+        /* Table Styling */
+        .table {
+            color: #e0e0e0;
+            margin-bottom: 0;
+        }
+
+        .table > thead {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+        }
+
+        .table > thead > tr > th {
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            padding: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .table > thead > tr > th:first-child {
+            border-top-left-radius: 10px;
+        }
+
+        .table > thead > tr > th:last-child {
+            border-top-right-radius: 10px;
+        }
+
+        .table > tbody > tr > td {
+            border-color: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            vertical-align: middle;
+        }
+
+        .table > tbody > tr {
+            transition: all 0.2s ease;
+        }
+
+        .table > tbody > tr:hover {
+            background-color: rgba(255, 255, 255, 0.08) !important;
+            transform: scale(1.01);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(106, 17, 203, 0.5);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(37, 117, 252, 0.8);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header-glass sticky-top">
+        <div class="container text-center">
+            <h4 class="header-title mb-3">Cek Area Akrab XL AXIS</h4>
+            <p class="text-light opacity-75 small mb-3">Ketik nama kota atau kabupaten Anda di bawah ini</p>
+            <div class="search-container">
+                <input type="text" id="searchInput" class="form-control" placeholder="🔍 Cari kota atau kabupaten..." onkeyup="searchTable()">
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        <div class="table-wrapper table-responsive">
+            <table class="table table-borderless table-hover" id="dataTable">
+                <thead>
+                    <tr>
+                        <th width="20%">Provinsi</th>
+                        <th width="60%">Kota/Kabupaten</th>
+                        <th width="20%">Area</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Banten</td>
+                        <td>Kota Tangerang Selatan, Kota Tangerang, Kab. Tangerang, Kab. Pandeglang, Kab. Lebak, Kab. Serang, Kota Serang, Kota Cilegon</td>
+                        <td><span class="badge bg-primary bg-opacity-75">Area 2</span></td>
+                    </tr>
+                    <tr>
+                        <td>DI Yogyakarta</td>
+                        <td>Kab. Kulon Progo, Kota Yogyakarta, Kab. Sleman, Kab. Bantul, Kab. Gunungkidul</td>
+                        <td><span class="badge bg-info bg-opacity-75">Area 1</span></td>
+                    </tr>
+                    <tr>
+                        <td>DKI Jakarta</td>
+                        <td>Kota Jakarta Pusat, Kota Jakarta Selatan, Kota Jakarta Barat, Kota Jakarta Timur, Kota Jakarta Utara</td>
+                        <td><span class="badge bg-primary bg-opacity-75">Area 2</span></td>
+                    </tr>
+                    <tr>
+                        <td>DKI Jakarta</td>
+                        <td>Kab. Kepulauan Seribu</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Jawa Barat</td>
+                        <td>Kab. Bandung, Kab. Kuningan, Kab. Purwakarta, Kota Bandung</td>
+                        <td><span class="badge bg-info bg-opacity-75">Area 1</span></td>
+                    </tr>
+                    <tr>
+                        <td>Jawa Barat</td>
+                        <td>Kab. Bandung Barat, Kota Cimahi, Kab. Cirebon, Kota Cirebon, Kab. Indramayu, Kab. Subang</td>
+                        <td><span class="badge bg-primary bg-opacity-75">Area 2</span></td>
+                    </tr>
+                    <tr>
+                        <td>Jawa Barat</td>
+                        <td>Kab. Bogor, Kota Bogor, Kota Depok, Kota Bekasi, Kota Banjar, Kab. Ciamis, Kota Tasikmalaya, Kab. Majalengka, Kab. Sumedang, Kab. Bekasi, Kab. Tasikmalaya, Kab. Garut</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Jawa Barat</td>
+                        <td>Kab. Cianjur, Kab. Pangandaran, Kab. Karawang, Kota Sukabumi, Kab. Sukabumi</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Jawa Tengah</td>
+                        <td>Kab. Tegal, Kota Surakarta, Kota Tegal, Kab. Brebes, Kab. Kebumen, Kab. Pemalang, Kota Semarang</td>
+                        <td><span class="badge bg-primary bg-opacity-75">Area 2</span></td>
+                    </tr>
+                    <tr>
+                        <td>Jawa Tengah</td>
+                        <td>Kab. Boyolali, Kota Salatiga, Kab. Semarang, Kab. Cilacap, Kab. Grobogan, Kab. Kendal, Kab. Rembang</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Jawa Tengah</td>
+                        <td>Kota Pekalongan, Kab. Pekalongan, Kab. Batang, Kab. Purbalingga, Kab. Kudus, Kab. Sukoharjo, Kab. Klaten, Kota Magelang, Kab. Banyumas, Kab. Banyumas, Kab. Magelang, Kab. Temanggung, Kab. Sragen, Kab. Banjarnegara, Kab. Karanganyar, Kab. Wonosobo, Kab. Jepara, Kab. Demak, Kab. Purworejo, Kab. Blora, Kab. Wonogiri, Kab. Pati</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Jawa Timur</td>
+                        <td>Kota Probolinggo, Kab. Bangkalan, Kab. Sidoarjo, Kab. Banyuwangi, Kota Surabaya, Kab. Sampang, Kab. Pamekasan, Kab. Sumenep, Kab. Pacitan</td>
+                        <td><span class="badge bg-primary bg-opacity-75">Area 2</span></td>
+                    </tr>
+                    <tr>
+                        <td>Jawa Timur</td>
+                        <td>Kab. Lumajang, Kab. Probolinggo</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Jawa Timur</td>
+                        <td>Kab. Jombang, Kota Blitar, Kab. Blitar, Kota Kediri, Kab. Lamongan, Kab. Kediri, Kab. Ngawi, Kab. Mojokerto, Kota Mojokerto, Kab. Magetan, Kab. Gresik, Kab. Tulungagung, Kab. Nganjuk, Kab. Pasuruan, Kota Pasuruan, Kab. Bojonegoro, Kab. Madiun, Kab. Bondowoso, Kab. Tuban, Kota Madiun, Kab. Situbondo, Kab. Jember, Kota Malang, Kab. Malang, Kab. Ponorogo, Kota Batu, Kab. Trenggalek</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Bengkulu</td>
+                        <td>Kab. Seluma</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Bengkulu</td>
+                        <td>Kab. Bengkulu Selatan, Kab. Kaur, Kab. Lebong, Kab. Rejang Lebong, Kab. Bengkulu Tengah, Kota Bengkulu, Kab. Bengkulu Utara, Kab. Kepahiang, Kab. Muko Muko</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Jambi</td>
+                        <td>Kab. Batanghari, Kota Jambi, Kab. Tanjung Jabung Barat, Kab. Muaro Jambi, Kab. Sarolangun</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Jambi</td>
+                        <td>Kab. Tanjung Jabung Timur, Kab. Kerinci, Kab. Bungo, Kab. Tebo, Kab. Merangin, Kota Sungai Penuh</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Kepulauan Bangka Belitung</td>
+                        <td>Kab. Bangka Selatan, Kota Pangkal Pinang, Kab. Belitung, Kab. Belitung Timur</td>
+                        <td><span class="badge bg-primary bg-opacity-75">Area 2</span></td>
+                    </tr>
+                    <tr>
+                        <td>Kepulauan Bangka Belitung</td>
+                        <td>Kab. Bangka, Kab. Bangka Tengah, Kab. Bangka Barat</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Kepulauan Riau</td>
+                        <td>Kota Batam</td>
+                        <td><span class="badge bg-primary bg-opacity-75">Area 2</span></td>
+                    </tr>
+                    <tr>
+                        <td>Kepulauan Riau</td>
+                        <td>Kab. Karimun, Kab. Bintan, Kota Tanjung Pinang</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Kepulauan Riau</td>
+                        <td>Kab. Lingga, Kab. Kepulauan Anambas, Kab. Natuna</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Lampung</td>
+                        <td>Kab. Lampung Tengah, Kab. Pringsewu, Kota Metro, Kab. Pesawaran, Kab. Lampung Selatan, Kota Bandar Lampung</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Lampung</td>
+                        <td>Kab. Lampung Barat, Kab. Lampung Timur, Kab. Tulang Bawang Barat, Kab. Way Kanan, Kab. Tulang Bawang, Kab. Tanggamus, Kab. Pesisir Barat, Kab. Lampung Utara, Kab. Mesuji</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Nanggroe Aceh Darussalam</td>
+                        <td>Kab. Aceh Barat Daya, Kab. Aceh Besar, Kota Sabang, Kab. Gayo Lues</td>
+                        <td><span class="badge bg-primary bg-opacity-75">Area 2</span></td>
+                    </tr>
+                    <tr>
+                        <td>Nanggroe Aceh Darussalam</td>
+                        <td>Kab. Aceh Jaya, Kab. Aceh Selatan, Kab. Aceh Tenggara, Kab. Nagan Raya, Kota Banda Aceh</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Nanggroe Aceh Darussalam</td>
+                        <td>Kab. Aceh Barat, Kab. Aceh Singkil, Kab. Aceh Tamiang, Kab. Aceh Tengah, Kota Subulussalam, Kab. Bener Meriah, Kab. Aceh Utara, Kota Lhokseumawe, Kab. Pidie, Kab. Aceh Timur, Kab. Simeulue, Kota Langsa, Kab. Bireuen, Kab. Pidie Jaya</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Riau</td>
+                        <td>Kota Pekanbaru</td>
+                        <td><span class="badge bg-primary bg-opacity-75">Area 2</span></td>
+                    </tr>
+                    <tr>
+                        <td>Riau</td>
+                        <td>Kab. Kuantan Singingi, Kab. Pelalawan, Kab. Kampar, Kab. Siak, Kota Dumai, Kab. Rokan Hilir, Kab. Indragiri Hulu, Kab. Kepulauan Meranti, Kab. Bengkalis</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Riau</td>
+                        <td>Kab. Rokan Hulu, Kab. Indragiri Hilir</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sumatera Barat</td>
+                        <td>Kab. Kepulauan Mentawai</td>
+                        <td><span class="badge bg-primary bg-opacity-75">Area 2</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sumatera Barat</td>
+                        <td>Kota Payakumbuh, Kota Padang Panjang, Kab. Sijunjung, Kab. Padang Pariaman, Kota Padang, Kab. Solok Selatan</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sumatera Barat</td>
+                        <td>Kab. Pasaman Barat, Kab. Pasaman, Kab. Lima Puluh Kota, Kab. Tanah Datar, Kab. Dharmasraya, Kota Solok, Kab. Agam, Kab. Solok, Kota Bukittinggi, Kota Pariaman, Kota Sawahlunto, Kab. Pesisir Selatan</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sumatera Selatan</td>
+                        <td>Kab. Ogan Komering Ilir, Kab. Penukal Abab Lematang Ilir, Kab. Banyuasin, Kota Palembang, Kab. Ogan Ilir</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sumatera Selatan</td>
+                        <td>Kab. Ogan Komering Ulu Timur, Kab. Ogan Komering Ulu Selatan, Kab. Ogan Komering Ulu, Kab. Musi Rawas, Kab. Musi Rawas Utara, Kab. Empat Lawang, Kota Pagar Alam, Kota Lubuk Linggau, Kab. Musi Banyuasin, Kab. Muara Enim, Kab. Lahat, Kota Prabumulih</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sumatera Utara</td>
+                        <td>Kab. Karo, Kota Medan, Kab. Dairi</td>
+                        <td><span class="badge bg-primary bg-opacity-75">Area 2</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sumatera Utara</td>
+                        <td>Kota Binjai, Kota Tebing Tinggi, Kab. Serdang Bedagai, Kab. Langkat, Kab. Deli Serdang, Kab. Batu Bara, Kota Tanjung Balai, Kab. Asahan, Kota Gunungsitoli, Kab. Nias Barat, Kab. Nias Selatan, Kab. Nias Utara</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sumatera Utara</td>
+                        <td>Kab. Pakpak Bharat, Kab. Mandailing Natal, Kab. Padang Lawas, Kab. Labuhanbatu Utara, Kota Padangsidimpuan, Kab. Tapanuli Selatan, Kab. Labuhanbatu Selatan, Kab. Labuhanbatu, Kab. Tapanuli Utara, Kab. Padang Lawas Utara, Kab. Humbang Hasundutan, Kab. Simalungun, Kab. Toba Samosir, Kota Pematangsiantar, Kab. Tapanuli Tengah, Kab. Samosir, Kota Sibolga, Kab. Nias</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Kalimantan Barat</td>
+                        <td>Kab. Sekadau, Kab. Kapuas Hulu, Kab. Sintang, Kab. Bengkayang, Kab. Melawi, Kab. Sambas, Kab. Sanggau, Kab. Kubu Raya, Kota Pontianak, Kab. Kayong Utara, Kab. Landak, Kab. Mempawah, Kota Singkawang, Kab. Ketapang</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Kalimantan Selatan</td>
+                        <td>Kab. Hulu Sungai Tengah, Kab. Tapin, Kab. Hulu Sungai Utara, Kab. Tabalong, Kota Banjarmasin, Kab. Banjar, Kab. Tanah Bumbu, Kota Banjarbaru, Kab. Hulu Sungai Selatan</td>
+                        <td><span class="badge bg-primary bg-opacity-75">Area 2</span></td>
+                    </tr>
+                    <tr>
+                        <td>Kalimantan Selatan</td>
+                        <td>Kab. Balangan, Kab. Barito Kuala, Kab. Tanah Laut, Kab. Kotabaru</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Kalimantan Tengah</td>
+                        <td>Kab. Kapuas, Kab. Pulang Pisau, Kota Palangkaraya</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Kalimantan Tengah</td>
+                        <td>Kab. Seruyan, Kab. Kotawaringin Barat, Kab. Katingan, Kab. Kotawaringin Timur, Kab. Sukamara, Kab. Lamandau, Kab. Murung Raya, Kab. Barito Timur, Kab. Barito Utara, Kab. Barito Selatan, Kab. Gunung Mas</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Kalimantan Timur</td>
+                        <td>Kab. Penajam Paser Utara, Kota Balikpapan, Kab. Paser, Kab. Kutai Kartanegara, Kota Samarinda, Kota Bontang, Kab. Berau, Kab. Kutai Timur, Kab. Kutai Barat, Kab. Mahakam Ulu</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Kalimantan Utara</td>
+                        <td>Kab. Tana Tidung, Kab. Malinau, Kab. Bulungan, Kota Tarakan, Kab. Nunukan</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Gorontalo</td>
+                        <td>Kab. Pahuwato, Kab. Boalemo, Kab. Gorontalo, Kota Gorontalo, Kab. Gorontalo Utara, Kab. Bone Bolango</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sulawesi Barat</td>
+                        <td>Kab. Mamuju Tengah</td>
+                        <td><span class="badge bg-primary bg-opacity-75">Area 2</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sulawesi Barat</td>
+                        <td>Kab. Majene, Kab. Polewali Mandar, Kab. Mamuju Utara</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sulawesi Barat</td>
+                        <td>Kab. Mamuju, Kab. Mamasa</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sulawesi Selatan</td>
+                        <td>Kab. Barru, Kota Pare Pare, Kab. Pinrang</td>
+                        <td><span class="badge bg-primary bg-opacity-75">Area 2</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sulawesi Selatan</td>
+                        <td>Kab. Sinjai, Kab. Enrekang, Kab. Sidenreng Rappang, Kab. Luwu Timur, Kab. Soppeng, Kab. Tana Toraja</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sulawesi Selatan</td>
+                        <td>Kab. Kepulauan Selayar, Kab. Takalar, Kab. Jeneponto, Kab. Bulukumba, Kab. Pangkajene Kepulauan, Kota Makassar, Kab. Gowa, Kab. Maros, Kab. Bone, Kab. Wajo, Kab. Luwu, Kab. Luwu Utara, Kota Palopo, Kab. Toraja Utara</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sulawesi Tengah</td>
+                        <td>Kab. Banggai Kepulauan, Kab. Banggai Laut, Kota Palu, Kab. Toli Toli, Kab. Tojo Una Una, Kab. Morowali, Kab. Morowali Utara</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sulawesi Tengah</td>
+                        <td>Kab. Banggai, Kab. Parigi Moutong, Kab. Donggala, Kab. Sigi, Kab. Poso, Kab. Buol</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sulawesi Tenggara</td>
+                        <td>Kab. Konawe Kepulauan, Kab. Konawe Utara, Kab. Buton Utara, Kab. Wakatobi</td>
+                        <td><span class="badge bg-primary bg-opacity-75">Area 2</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sulawesi Tenggara</td>
+                        <td>Kota Bau Bau, Kab. Muna, Kab. Buton Selatan, Kab. Buton Tengah, Kab. Muna Barat</td>
+                        <td><span class="badge bg-success bg-opacity-75">Area 3</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sulawesi Tenggara</td>
+                        <td>Kab. Kolaka, Kab. Kolaka Utara, Kab. Konawe, Kab. Konawe Selatan, Kota Kendari, Kab. Kolaka Timur, Kab. Buton, Kab. Bombana</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sulawesi Utara</td>
+                        <td>Kab. Bolaang Mongondow, Kab. Bolaang Mongondow Selatan, Kota Kotamobagu, Kab. Minahasa Selatan, Kab. Bolaang Mongondow Timur, Kab. Minahasa Tenggara, Kab. Bolaang Mongondow Utara, Kota Tomohon, Kab. Minahasa, Kota Manado, Kab. Minahasa Utara, Kota Bitung, Kab. Kepulauan Sangihe, Kab. Kepulauan Talaud, Kab. Siau Tagulandang Biaro</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Bali</td>
+                        <td>Kab. Jembrana, Kab. Buleleng</td>
+                        <td><span class="badge bg-info bg-opacity-75">Area 1</span></td>
+                    </tr>
+                    <tr>
+                        <td>Bali</td>
+                        <td>Kab. Badung, Kab. Karangasem, Kab. Tabanan, Kab. Bangli, Kab. Gianyar, Kab. Klungkung, Kota Denpasar</td>
+                        <td><span class="badge bg-primary bg-opacity-75">Area 2</span></td>
+                    </tr>
+                    <tr>
+                        <td>Nusa Tenggara Barat</td>
+                        <td>Kab. Lombok Barat, Kab. Lombok Timur, Kota Mataram, Kab. Lombok Tengah, Kab. Lombok Utara, Kab. Sumbawa Barat, Kab. Sumbawa, Kota Bima, Kab. Dompu</td>
+                        <td><span class="badge bg-primary bg-opacity-75">Area 2</span></td>
+                    </tr>
+                    <tr>
+                        <td>Nusa Tenggara Barat</td>
+                        <td>Kab. Bima</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Nusa Tenggara Timur</td>
+                        <td>Kab. Alor, Kota Kupang, Kab. Kupang, Kab. Malaka, Kab. Manggarai Barat, Kab. Timor Tengah Selatan, Kab. Belu, Kab. Sikka, Kab. Timor Tengah Utara, Kab. Lembata, Kab. Manggarai Timur, Kab. Ende, Kab. Sumba Barat Daya, Kab. Rote Ndao, Kab. Nagekeo, Kab. Flores Timur, Kab. Ngada, Kab. Sumba Tengah, Kab. Manggarai, Kab. Sumba Barat, Kab. Sumba Timur, Kab. Sabu Raijua</td>
+                        <td><span class="badge bg-warning text-dark bg-opacity-75">Area 4</span></td>
+                    </tr>
+                    <tr>
+                        <td>Maluku</td>
+                        <td>Kab. Maluku Tenggara Barat, Kab. Kepulauan Aru, Kota Tual, Kab. Seram Bagian Barat, Kab. Maluku Tengah, Kab. Seram Bagian Timur, Kota Ambon, Kab. Maluku Tenggara, Kab. Maluku Barat Daya, Kab. Buru Selatan, Kab. Buru</td>
+                        <td><span class="badge bg-info bg-opacity-75">Area 1</span></td>
+                    </tr>
+                    <tr>
+                        <td>Maluku Utara</td>
+                        <td>Kab. Halmahera Barat, Kab. Halmahera Utara, Kab. Kepulauan Sula, Kab. Halmahera Timur, Kab. Pulau Taliabu, Kab. Halmahera Selatan, Kota Tidore Kepulauan, Kota Ternate, Kab. Halmahera Tengah, Kab. Pulau Morotai</td>
+                        <td><span class="badge bg-info bg-opacity-75">Area 1</span></td>
+                    </tr>
+                    <tr>
+                        <td>Papua</td>
+                        <td>Kab. Asmat, Kab. Jayapura, Kab. Mimika, Kab. Keerom, Kab. Biak Numfor, Kota Jayapura, Kab. Kepulauan Yapen, Kab. Boven Digoel, Kab. Merauke, Kab. Deiyai, Kab. Dogiyai, Kab. Intan Jaya, Kab. Jayawijaya, Kab. Lanny Jaya, Kab. Mamberamo Raya, Kab. Mamberamo Tengah, Kab. Mappi, Kab. Nabire, Kab. Nduga, Kab. Paniai, Kab. Pegunungan Bintang, Kab. Puncak, Kab. Puncak Jaya, Kab. Sarmi, Kab. Supiori, Kab. Tolikara, Kab. Waropen, Kab. Yahukimo, Kab. Yalimo</td>
+                        <td><span class="badge bg-info bg-opacity-75">Area 1</span></td>
+                    </tr>
+                    <tr>
+                        <td>Papua Barat</td>
+                        <td>Kab. Teluk Bintuni, Kab. Sorong Selatan, Kab. Sorong, Kab. Teluk Wondama, Kota Sorong, Kab. Manokwari, Kab. Fak Fak, Kab. Kaimana, Kab. Manokwari Selatan, Kab. Maybrat, Kab. Pegunungan Arfak, Kab. Raja Ampat, Kab. Tambrauw</td>
+                        <td><span class="badge bg-info bg-opacity-75">Area 1</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function searchTable() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById('dataTable');
+            const rows = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < rows.length; i++) {
+                const cells = rows[i].getElementsByTagName('td');
+                let isMatch = false;
+
+                for (let j = 0; j < cells.length; j++) {
+                    if (cells[j].innerText.toLowerCase().includes(filter)) {
+                        isMatch = true;
+                        break;
+                    }
+                }
+
+                rows[i].style.display = isMatch ? '' : 'none';
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
